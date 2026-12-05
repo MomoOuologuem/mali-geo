@@ -1,0 +1,38 @@
+{
+  "name": "mali-geo",
+  "version": "0.1.0",
+  "description": "Découpage administratif du Mali (19 régions, District de Bamako, 159 cercles) selon la loi n°2023-006 — données ouvertes et utilitaires TypeScript.",
+  "keywords": ["mali", "regions", "cercles", "administrative-divisions", "geography", "africa", "uemoa", "address", "bamako"],
+  "author": "Hamed Domo Ouologuem (https://github.com/MomoOuologuem)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MomoOuologuem/mali-geo.git"
+  },
+  "homepage": "https://github.com/MomoOuologuem/mali-geo#readme",
+  "bugs": "https://github.com/MomoOuologuem/mali-geo/issues",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./data/mali-admin.json": "./data/mali-admin.json"
+  },
+  "files": ["dist", "data"],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build-data.mjs && tsc",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}
