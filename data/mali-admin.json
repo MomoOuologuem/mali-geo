@@ -2,7 +2,15 @@
   "version": "2023-006",
   "source": "Loi n°2023-006 du 13 mars 2023 portant création des circonscriptions administratives en République du Mali",
   "regions": [
-    { "code": "00", "type": "district", "name": "Bamako", "capital": "Bamako", "aliases": ["District de Bamako"], "cercles": [] },
+    { "code": "00", "type": "district", "name": "Bamako", "capital": "Bamako", "aliases": ["District de Bamako"], "cercles": [],
+    "communes": [
+      { "code": "000001", "name": "Commune I", "type": "urbaine", "aliases": ["Commune 1", "Commune I de Bamako"] },
+      { "code": "000002", "name": "Commune II", "type": "urbaine", "aliases": ["Commune 2", "Commune II de Bamako"] },
+      { "code": "000003", "name": "Commune III", "type": "urbaine", "aliases": ["Commune 3", "Commune III de Bamako"] },
+      { "code": "000004", "name": "Commune IV", "type": "urbaine", "aliases": ["Commune 4", "Commune IV de Bamako"] },
+      { "code": "000005", "name": "Commune V", "type": "urbaine", "aliases": ["Commune 5", "Commune V de Bamako"] },
+      { "code": "000006", "name": "Commune VI", "type": "urbaine", "aliases": ["Commune 6", "Commune VI de Bamako"] }
+    ]},
     { "code": "01", "type": "region", "name": "Kayes", "capital": "Kayes", "cercles": [
       { "code": "0101", "name": "Kayes" }, { "code": "0102", "name": "Bafoulabé" }, { "code": "0103", "name": "Yélimané" },
       { "code": "0104", "name": "Kéniéba" }, { "code": "0105", "name": "Ambidédi" }, { "code": "0106", "name": "Aourou" },
