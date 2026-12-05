@@ -4,6 +4,7 @@ import {
   getRegions, getRegion, getCercles, getCercle, getRegionOfCercle,
   isRegionCode, isCercleCode, search, normalize, slugify,
   regionOptions, cercleOptions, DATA_VERSION,
+  getCommunes, getCommune, isCommuneCode, communeOptions,
 } from "../dist/index.js";
 
 test("official totals: 19 regions + Bamako, 159 cercles", () => {
@@ -86,4 +87,51 @@ test("select options for cascading dropdowns", () => {
 test("data is immutable", () => {
   const r = getRegion("01");
   assert.throws(() => { r.name = "X"; });
+});
+
+test("communes of the District of Bamako", () => {
+  const bamako = getCommunes("Bamako");
+  assert.equal(bamako.length, 6);
+  assert.deepEqual(bamako.map((c) => c.name), ["Commune I", "Commune II", "Commune III", "Commune IV", "Commune V", "Commune VI"]);
+  for (const c of bamako) {
+    assert.equal(c.regionCode, "00");
+    assert.equal(c.cercleCode, null);
+    assert.equal(c.type, "urbaine");
+  }
+  assert.equal(getCommunes("00").length, 6);
+  assert.equal(getCommunes("District de Bamako").length, 6);
+});
+
+test("getCommune by code, name and alias", () => {
+  assert.equal(getCommune("000003")?.name, "Commune III");
+  assert.equal(getCommune("commune iv")?.code, "000004");
+  assert.equal(getCommune("Commune 6")?.code, "000006");
+  assert.equal(getCommune("Commune V", "Bamako")?.code, "000005");
+  assert.equal(getCommune("Commune VII"), undefined);
+  assert.ok(isCommuneCode("000001"));
+  assert.ok(!isCommuneCode("000007"));
+});
+
+test("commune codes are unique and consistent", () => {
+  const codes = getCommunes().map((c) => c.code);
+  assert.equal(new Set(codes).size, codes.length);
+  for (const c of getCommunes()) {
+    assert.match(c.code, /^\d{6}$/);
+    assert.equal(c.code.slice(0, 2), c.regionCode);
+    assert.equal(c.code.slice(2, 4), c.cercleCode ? c.cercleCode.slice(2) : "00");
+    if (c.cercleCode) assert.ok(isCercleCode(c.cercleCode));
+  }
+});
+
+test("search and select options include communes", () => {
+  const r = search("commune ii");
+  assert.equal(r[0].kind, "commune");
+  assert.equal(r[0].code, "000002");
+  assert.equal(r[0].regionName, "Bamako");
+  assert.equal(search("bamako")[0].kind, "region");
+  const opts = communeOptions("Bamako");
+  assert.equal(opts.length, 6);
+  assert.deepEqual(opts[0], { value: "000001", label: "Commune I" });
+  assert.equal(opts[5].label, "Commune VI");
+  assert.deepEqual(communeOptions("Kayes"), []);
 });
