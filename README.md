@@ -1,5 +1,7 @@
 # mali-geo 🇲🇱
 
+[![npm](https://img.shields.io/npm/v/mali-geo)](https://www.npmjs.com/package/mali-geo) [![CI](https://github.com/MomoOuologuem/mali-geo/actions/workflows/ci.yml/badge.svg)](https://github.com/MomoOuologuem/mali-geo/actions/workflows/ci.yml) [![Licence MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
 **Découpage administratif du Mali, à jour de la réforme de 2023, en données ouvertes et en TypeScript.**
 *Mali's administrative divisions, up to date with the 2023 reform — open data + a tiny TypeScript library.* ([English below](#english))
 
@@ -15,7 +17,7 @@
 ## Installation
 
 ```bash
-npm install github:MomoOuologuem/mali-geo
+npm install mali-geo
 ```
 
 ## Utilisation
@@ -110,7 +112,7 @@ Les contributions sont les bienvenues, surtout pour les données. Voir [CONTRIBU
 `mali-geo` provides Mali's current administrative divisions — **19 regions, the District of Bamako and 159 cercles** with official codes, plus communes (starting with the 6 communes of Bamako), following **Law No. 2023-006 of 13 March 2023** — as an open JSON dataset and a zero-dependency TypeScript library with accent-insensitive search and helpers for cascading region → cercle dropdowns.
 
 ```bash
-npm install github:MomoOuologuem/mali-geo
+npm install mali-geo
 ```
 
 ```ts
