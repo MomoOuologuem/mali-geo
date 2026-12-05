@@ -1,6 +1,6 @@
 {
   "name": "mali-geo",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Découpage administratif du Mali (19 régions, District de Bamako, 159 cercles, communes) selon la loi n°2023-006 — données ouvertes et utilitaires TypeScript.",
   "keywords": ["mali", "regions", "cercles", "administrative-divisions", "geography", "africa", "uemoa", "address", "bamako", "communes"],
   "author": "Hamed Domo Ouologuem (https://github.com/MomoOuologuem)",
@@ -17,7 +17,8 @@
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js"
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
     },
     "./data/mali-admin.json": "./data/mali-admin.json"
   },
