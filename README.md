@@ -76,6 +76,10 @@ getCommune("commune 4")?.code;          // "000004"
 communeOptions("00");                   // [{ value: "000001", label: "Commune I" }, …]
 ```
 
+## Exemples
+
+Des exemples prêts à copier pour **React**, **HTML/JavaScript** et **Python** sont dans le dossier [`examples/`](examples/).
+
 ## Sources et fiabilité
 
 - Loi n°2023-006 du 13 mars 2023 portant création des circonscriptions administratives en République du Mali.
@@ -116,6 +120,8 @@ getCercles("06").length;           // 13
 search("bandia")[0].name;          // "Bandiagara"
 getCommunes("Bamako").length;      // 6
 ```
+
+Ready-to-use examples for React, plain HTML/JavaScript and Python are in [`examples/`](examples/).
 
 Contributions (especially data corrections with sources, communes, and local-language names) are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
