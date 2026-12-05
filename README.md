@@ -5,8 +5,9 @@
 
 - ✅ **19 régions + le District de Bamako**, **159 cercles**, avec leurs **codes officiels**
 - ✅ Conforme à la **loi n°2023-006 du 13 mars 2023**
+- 🆕 **Communes** : les 6 communes du District de Bamako (les autres régions suivent, voir la feuille de route)
 - ✅ Recherche **insensible aux accents** (`segou` → Ségou, `ntillit` → N'Tillit)
-- ✅ Prêt pour les **menus déroulants en cascade** (région → cercle)
+- ✅ Prêt pour les **menus déroulants en cascade** (région → cercle → commune)
 - ✅ **Zéro dépendance**, données JSON utilisables dans n'importe quel langage
 
 > Pourquoi ? Beaucoup d'applications maliennes utilisent encore l'ancien découpage (8 ou 10 régions, 49 cercles). Ce projet offre une source unique, vérifiée et testée, que tout le monde peut réutiliser et corriger.
@@ -56,24 +57,39 @@ import data from "mali-geo/data/mali-admin.json" with { type: "json" };
 | `getCercles(region?)` | Tous les cercles, ou ceux d'une région |
 | `getCercle(codeOuNom, region?)` | Un cercle par code (`"0402"`) ou par nom |
 | `getRegionOfCercle(cercle)` | La région d'un cercle |
-| `search(texte, { limit? })` | Recherche dans les régions et les cercles |
-| `isRegionCode(code)`, `isCercleCode(code)` | Validation des codes |
-| `regionOptions()`, `cercleOptions(region)` | Options prêtes pour des `<select>` |
+| `getCommunes(regionOuCercle?)` | Toutes les communes disponibles, ou celles d'une région ou d'un cercle |
+| `getCommune(codeOuNom, regionOuCercle?)` | Une commune par code (`"000003"`) ou par nom (`"Commune III"`, `"commune 3"`) |
+| `search(texte, { limit? })` | Recherche dans les régions, les cercles et les communes |
+| `isRegionCode(code)`, `isCercleCode(code)`, `isCommuneCode(code)` | Validation des codes |
+| `regionOptions()`, `cercleOptions(region)`, `communeOptions(regionOuCercle)` | Options prêtes pour des `<select>` |
 | `normalize(texte)`, `slugify(texte)` | Utilitaires de texte sans accents |
 
 **Codes :** une région a un code à 2 chiffres (`"00"` = Bamako, `"01"` = Kayes … `"19"` = Bandiagara). Un cercle a un code à 4 chiffres dont les 2 premiers sont ceux de sa région (`"0402"` = Bla, région de Ségou).
+
+**Communes :** chaque commune a un code à 6 chiffres = code du cercle + 2 chiffres. Les communes du District de Bamako, qui n'a pas de cercle, utilisent `"00"` à la place du cercle (`"000003"` = Commune III). ⚠️ Contrairement aux codes des régions et des cercles, **ces codes de communes sont propres à mali-geo** : ce ne sont pas des codes officiels. Si vous connaissez une nomenclature officielle (INSTAT, DNAT), ouvrez une issue.
+
+```ts
+import { getCommunes, getCommune, communeOptions } from "mali-geo";
+
+getCommunes("Bamako").map(c => c.name); // ["Commune I", …, "Commune VI"]
+getCommune("commune 4")?.code;          // "000004"
+communeOptions("00");                   // [{ value: "000001", label: "Commune I" }, …]
+```
 
 ## Sources et fiabilité
 
 - Loi n°2023-006 du 13 mars 2023 portant création des circonscriptions administratives en République du Mali.
 - Totaux officiels confirmés par la Direction nationale de l'aménagement du territoire (DNAT) : 19 régions, 1 district, 159 cercles.
 - Liste détaillée des cercles et codes recoupée avec Wikipédia (articles « Cercles du Mali » et pages de chaque région).
+- Communes du District de Bamako : six communes urbaines (I à VI), créées par l'ordonnance n°78-34/CNLM du 18 août 1978 et toujours en vigueur ; le District et ses communes sont régis par la loi n°2023-005 du 13 mars 2023 portant statut particulier du District de Bamako.
 
 Les orthographes peuvent varier selon les documents (ex. *Taoudénit / Taoudenni*). Les variantes connues sont dans `aliases`. **Vous voyez une erreur ? Ouvrez une issue avec votre source, c'est la contribution la plus utile.**
 
 ## Feuille de route
 
-- [ ] Arrondissements (474) et communes (815)
+- [x] Communes du District de Bamako (6)
+- [ ] Communes des 19 régions
+- [ ] Arrondissements (474)
 - [ ] Arrondissements du District de Bamako
 - [ ] Noms en bambara et dans d'autres langues nationales
 - [ ] Coordonnées des chefs-lieux
@@ -87,7 +103,7 @@ Les contributions sont les bienvenues, surtout pour les données. Voir [CONTRIBU
 
 ## English
 
-`mali-geo` provides Mali's current administrative divisions — **19 regions, the District of Bamako and 159 cercles** with official codes, following **Law No. 2023-006 of 13 March 2023** — as an open JSON dataset and a zero-dependency TypeScript library with accent-insensitive search and helpers for cascading region → cercle dropdowns.
+`mali-geo` provides Mali's current administrative divisions — **19 regions, the District of Bamako and 159 cercles** with official codes, plus communes (starting with the 6 communes of Bamako), following **Law No. 2023-006 of 13 March 2023** — as an open JSON dataset and a zero-dependency TypeScript library with accent-insensitive search and helpers for cascading region → cercle dropdowns.
 
 ```bash
 npm install github:MomoOuologuem/mali-geo
@@ -98,6 +114,7 @@ import { getRegion, getCercles, search } from "mali-geo";
 getRegion("Timbuktu")?.code;       // "06"
 getCercles("06").length;           // 13
 search("bandia")[0].name;          // "Bandiagara"
+getCommunes("Bamako").length;      // 6
 ```
 
 Contributions (especially data corrections with sources, communes, and local-language names) are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
