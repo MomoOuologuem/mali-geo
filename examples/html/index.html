@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>mali-geo : exemple HTML</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 2rem auto; padding: 0 1rem; }
+    label { display: block; margin: 1rem 0 0.25rem; font-weight: 600; }
+    select { width: 100%; padding: 0.5rem; font-size: 1rem; }
+    output { display: block; margin-top: 1.5rem; color: #555; }
+  </style>
+</head>
+<body>
+  <h1>Adresse au Mali</h1>
+  <p>Exemple sans framework : les données sont lues directement depuis le fichier JSON de mali-geo.</p>
+
+  <label for="region">Région</label>
+  <select id="region"><option value="">Chargement…</option></select>
+
+  <label for="cercle" hidden>Cercle</label>
+  <select id="cercle" hidden></select>
+
+  <label for="commune" hidden>Commune</label>
+  <select id="commune" hidden></select>
+
+  <output id="result"></output>
+
+  <script type="module">
+    // Le fichier JSON est servi par jsDelivr depuis GitHub. Vous pouvez aussi copier
+    // data/mali-admin.json dans votre projet et le charger en local.
+    const DATA_URL = "https://cdn.jsdelivr.net/gh/MomoOuologuem/mali-geo@main/data/mali-admin.json";
+
+    const $ = (id) => document.getElementById(id);
+    const byName = (a, b) => a.name.localeCompare(b.name, "fr");
+
+    function fill(select, items, placeholder) {
+      select.replaceChildren(new Option(placeholder, ""), ...items.map((i) => new Option(i.name, i.code)));
+      const show = items.length > 0;
+      select.hidden = !show;
+      document.querySelector(`label[for="${select.id}"]`).hidden = !show;
+    }
+
+    const data = await fetch(DATA_URL).then((r) => r.json());
+    const regions = data.regions.map((r) => ({ ...r, name: r.type === "district" ? "District de Bamako" : r.name }));
+    fill($("region"), [...regions].sort(byName), "Choisir une région");
+
+    const currentRegion = () => regions.find((r) => r.code === $("region").value);
+    const currentCercle = () => currentRegion()?.cercles.find((c) => c.code === $("cercle").value);
+
+    function showResult() {
+      const parts = [$("commune"), $("cercle"), $("region")]
+        .filter((s) => !s.hidden && s.value)
+        .map((s) => s.selectedOptions[0].text);
+      $("result").textContent = parts.length ? "Sélection : " + parts.join(", ") : "";
+    }
+
+    $("region").addEventListener("change", () => {
+      const region = currentRegion();
+      fill($("cercle"), region ? [...region.cercles].sort(byName) : [], "Choisir un cercle");
+      // Bamako n'a pas de cercle : ses communes sont directement dans la région.
+      fill($("commune"), region?.communes ?? [], "Choisir une commune");
+      showResult();
+    });
+
+    $("cercle").addEventListener("change", () => {
+      fill($("commune"), [...(currentCercle()?.communes ?? [])].sort(byName), "Choisir une commune");
+      showResult();
+    });
+
+    $("commune").addEventListener("change", showResult);
+  </script>
+</body>
+</html>
