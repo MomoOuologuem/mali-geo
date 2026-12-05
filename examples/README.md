@@ -22,4 +22,4 @@ python examples/python/mali_geo.py
 # (les données sont chargées depuis GitHub via jsDelivr)
 ```
 
-Pour React, copiez `MaliAddressSelect.tsx` dans votre projet après `npm install github:MomoOuologuem/mali-geo`.
+Pour React, copiez `MaliAddressSelect.tsx` dans votre projet après `npm install mali-geo`.
