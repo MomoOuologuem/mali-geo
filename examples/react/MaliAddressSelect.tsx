@@ -1,7 +1,7 @@
 // Menus déroulants en cascade région → cercle → commune avec mali-geo.
 // Cascading region → cercle → commune dropdowns with mali-geo.
 //
-// Installation : npm install github:MomoOuologuem/mali-geo
+// Installation : npm install mali-geo
 import { useState } from "react";
 import { regionOptions, cercleOptions, communeOptions } from "mali-geo";
 
