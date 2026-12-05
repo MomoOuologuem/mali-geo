@@ -1,0 +1,103 @@
+{
+  "version": "2023-006",
+  "source": "Loi n°2023-006 du 13 mars 2023 portant création des circonscriptions administratives en République du Mali",
+  "regions": [
+    { "code": "00", "type": "district", "name": "Bamako", "capital": "Bamako", "aliases": ["District de Bamako"], "cercles": [] },
+    { "code": "01", "type": "region", "name": "Kayes", "capital": "Kayes", "cercles": [
+      { "code": "0101", "name": "Kayes" }, { "code": "0102", "name": "Bafoulabé" }, { "code": "0103", "name": "Yélimané" },
+      { "code": "0104", "name": "Kéniéba" }, { "code": "0105", "name": "Ambidédi" }, { "code": "0106", "name": "Aourou" },
+      { "code": "0107", "name": "Diamou" }, { "code": "0108", "name": "Oussoubidiagna" }, { "code": "0109", "name": "Ségala" },
+      { "code": "0110", "name": "Sadiola" }
+    ]},
+    { "code": "02", "type": "region", "name": "Koulikoro", "capital": "Koulikoro", "cercles": [
+      { "code": "0201", "name": "Koulikoro" }, { "code": "0202", "name": "Banamba" }, { "code": "0203", "name": "Kangaba" },
+      { "code": "0204", "name": "Kati" }, { "code": "0205", "name": "Kolokani" }, { "code": "0206", "name": "Nyamina" },
+      { "code": "0207", "name": "Siby" }, { "code": "0208", "name": "Néguéla" }
+    ]},
+    { "code": "03", "type": "region", "name": "Sikasso", "capital": "Sikasso", "cercles": [
+      { "code": "0301", "name": "Sikasso" }, { "code": "0302", "name": "Kadiolo" }, { "code": "0303", "name": "Dandéresso" },
+      { "code": "0304", "name": "Kignan" }, { "code": "0305", "name": "Kléla" }, { "code": "0306", "name": "Lobougoula" },
+      { "code": "0307", "name": "Loulouni" }, { "code": "0308", "name": "Niéna" }
+    ]},
+    { "code": "04", "type": "region", "name": "Ségou", "capital": "Ségou", "cercles": [
+      { "code": "0401", "name": "Ségou" }, { "code": "0402", "name": "Bla" }, { "code": "0403", "name": "Barouéli" },
+      { "code": "0404", "name": "Niono" }, { "code": "0405", "name": "Macina" }, { "code": "0406", "name": "Dioro" },
+      { "code": "0407", "name": "Farako" }, { "code": "0408", "name": "Nampala" }, { "code": "0409", "name": "Sokolo" },
+      { "code": "0410", "name": "Markala" }, { "code": "0411", "name": "Sarro" }
+    ]},
+    { "code": "05", "type": "region", "name": "Mopti", "capital": "Mopti", "cercles": [
+      { "code": "0501", "name": "Mopti" }, { "code": "0502", "name": "Djenné" }, { "code": "0503", "name": "Ténenkou" },
+      { "code": "0504", "name": "Youwarou" }, { "code": "0505", "name": "Konna" }, { "code": "0506", "name": "Korientzé" },
+      { "code": "0507", "name": "Sofara" }, { "code": "0508", "name": "Toguéré-Coumbé" }
+    ]},
+    { "code": "06", "type": "region", "name": "Tombouctou", "capital": "Tombouctou", "aliases": ["Timbuktu"], "cercles": [
+      { "code": "0601", "name": "Tombouctou" }, { "code": "0602", "name": "Goundam" }, { "code": "0603", "name": "Diré" },
+      { "code": "0604", "name": "Niafunké" }, { "code": "0605", "name": "Gourma-Rharous" }, { "code": "0606", "name": "Bintagoungou" },
+      { "code": "0607", "name": "Saraféré" }, { "code": "0608", "name": "Bambara Maoudé" }, { "code": "0609", "name": "Léré" },
+      { "code": "0610", "name": "Gossi" }, { "code": "0611", "name": "Tonka" }, { "code": "0612", "name": "Ber" },
+      { "code": "0613", "name": "Gargando" }
+    ]},
+    { "code": "07", "type": "region", "name": "Gao", "capital": "Gao", "cercles": [
+      { "code": "0701", "name": "Gao" }, { "code": "0702", "name": "Bourem" }, { "code": "0703", "name": "Ansongo" },
+      { "code": "0704", "name": "Almoustrat" }, { "code": "0705", "name": "Bamba" }, { "code": "0706", "name": "Ouattagouna" },
+      { "code": "0707", "name": "Soni Aliber" }, { "code": "0708", "name": "Djebock" }, { "code": "0709", "name": "Talataye" },
+      { "code": "0710", "name": "Tessit" }, { "code": "0711", "name": "N'Tillit" }, { "code": "0712", "name": "Gabéro" },
+      { "code": "0713", "name": "Ersane" }, { "code": "0714", "name": "Tabankort" }, { "code": "0715", "name": "Tin-Aouker" },
+      { "code": "0716", "name": "Kassambéré" }
+    ]},
+    { "code": "08", "type": "region", "name": "Kidal", "capital": "Kidal", "cercles": [
+      { "code": "0801", "name": "Kidal" }, { "code": "0802", "name": "Abeïbara" }, { "code": "0803", "name": "Tin-Essako" },
+      { "code": "0804", "name": "Tessalit" }, { "code": "0805", "name": "Achibogho" }, { "code": "0806", "name": "Anéfif" },
+      { "code": "0807", "name": "Timétrine" }, { "code": "0808", "name": "Aguel-Hoc" }, { "code": "0809", "name": "Takalote" }
+    ]},
+    { "code": "09", "type": "region", "name": "Taoudénit", "capital": "Taoudénit", "aliases": ["Taoudenni", "Taoudeni"], "cercles": [
+      { "code": "0901", "name": "Taoudenni" }, { "code": "0902", "name": "Araouane" }, { "code": "0903", "name": "Foum-Elba" },
+      { "code": "0904", "name": "Boudje-Béha" }, { "code": "0905", "name": "Al-Ourche" }, { "code": "0906", "name": "Achouratt" }
+    ]},
+    { "code": "10", "type": "region", "name": "Ménaka", "capital": "Ménaka", "cercles": [
+      { "code": "1001", "name": "Ménaka" }, { "code": "1002", "name": "Tidermène" }, { "code": "1003", "name": "Inékar" },
+      { "code": "1004", "name": "Andéramboukane" }, { "code": "1005", "name": "Anouzagrène" }, { "code": "1006", "name": "Inlamawane", "aliases": ["Fanfi"] }
+    ]},
+    { "code": "11", "type": "region", "name": "Nioro", "capital": "Nioro du Sahel", "aliases": ["Nioro du Sahel"], "cercles": [
+      { "code": "1101", "name": "Nioro du Sahel" }, { "code": "1102", "name": "Diéma" }, { "code": "1103", "name": "Diangounté" },
+      { "code": "1104", "name": "Sandaré" }, { "code": "1105", "name": "Troungoumbé" }, { "code": "1106", "name": "Béma" }
+    ]},
+    { "code": "12", "type": "region", "name": "Kita", "capital": "Kita", "cercles": [
+      { "code": "1201", "name": "Kita" }, { "code": "1202", "name": "Sagabari" }, { "code": "1203", "name": "Sébékoro" },
+      { "code": "1204", "name": "Toukoto" }, { "code": "1205", "name": "Séféto" }, { "code": "1206", "name": "Sirakoro" }
+    ]},
+    { "code": "13", "type": "region", "name": "Dioïla", "capital": "Dioïla", "cercles": [
+      { "code": "1301", "name": "Dioïla" }, { "code": "1302", "name": "Banco" }, { "code": "1303", "name": "Béléko" },
+      { "code": "1304", "name": "Fana" }, { "code": "1305", "name": "Massigui" }, { "code": "1306", "name": "Ména" }
+    ]},
+    { "code": "14", "type": "region", "name": "Nara", "capital": "Nara", "cercles": [
+      { "code": "1401", "name": "Nara" }, { "code": "1402", "name": "Ballé" }, { "code": "1403", "name": "Dilly" },
+      { "code": "1404", "name": "Mourdiah" }, { "code": "1405", "name": "Guiré" }, { "code": "1406", "name": "Fallou" }
+    ]},
+    { "code": "15", "type": "region", "name": "Bougouni", "capital": "Bougouni", "cercles": [
+      { "code": "1501", "name": "Bougouni" }, { "code": "1502", "name": "Yanfolila" }, { "code": "1503", "name": "Kolondiéba" },
+      { "code": "1504", "name": "Garalo" }, { "code": "1505", "name": "Koumantou" }, { "code": "1506", "name": "Sélingué" },
+      { "code": "1507", "name": "Ouéléssébougou" }, { "code": "1508", "name": "Kadiana" }, { "code": "1509", "name": "Fakola" },
+      { "code": "1510", "name": "Dogo" }
+    ]},
+    { "code": "16", "type": "region", "name": "Koutiala", "capital": "Koutiala", "cercles": [
+      { "code": "1601", "name": "Koutiala" }, { "code": "1602", "name": "Yorosso" }, { "code": "1603", "name": "M'Péssoba" },
+      { "code": "1604", "name": "Molobala" }, { "code": "1605", "name": "Koury" }, { "code": "1606", "name": "Konséguéla" },
+      { "code": "1607", "name": "Kouniana" }, { "code": "1608", "name": "Zangasso" }
+    ]},
+    { "code": "17", "type": "region", "name": "San", "capital": "San", "cercles": [
+      { "code": "1701", "name": "San" }, { "code": "1702", "name": "Tominian" }, { "code": "1703", "name": "Kimparana" },
+      { "code": "1704", "name": "Yangasso" }, { "code": "1705", "name": "Fangasso" }, { "code": "1706", "name": "Mandiakuy" },
+      { "code": "1707", "name": "Sy" }
+    ]},
+    { "code": "18", "type": "region", "name": "Douentza", "capital": "Douentza", "cercles": [
+      { "code": "1801", "name": "Douentza" }, { "code": "1802", "name": "Boré" }, { "code": "1803", "name": "Hombori" },
+      { "code": "1804", "name": "N'Gouma" }, { "code": "1805", "name": "Mondoro" }, { "code": "1806", "name": "Boni" }
+    ]},
+    { "code": "19", "type": "region", "name": "Bandiagara", "capital": "Bandiagara", "cercles": [
+      { "code": "1901", "name": "Bandiagara" }, { "code": "1902", "name": "Koro" }, { "code": "1903", "name": "Bankass" },
+      { "code": "1904", "name": "Kendié" }, { "code": "1905", "name": "Ningari" }, { "code": "1906", "name": "Dialassagou" },
+      { "code": "1907", "name": "Sangha" }, { "code": "1908", "name": "Kani" }, { "code": "1909", "name": "Sokoura" }
+    ]}
+  ]
+}
