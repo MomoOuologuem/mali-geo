@@ -1,7 +1,7 @@
 import { RAW_DATA } from "./data.generated.js";
-import type { Cercle, Region, SearchResult, SelectOption } from "./types.js";
+import type { Cercle, Commune, RawCommune, Region, SearchResult, SelectOption } from "./types.js";
 
-export type { Cercle, Region, RegionType, SearchResult, SelectOption } from "./types.js";
+export type { Cercle, Commune, CommuneType, Region, RegionType, SearchResult, SelectOption } from "./types.js";
 
 /** Lowercase, strip accents and punctuation: "Ségou" -> "segou", "N'Tillit" -> "ntillit". */
 export function normalize(text: string): string {
@@ -46,8 +46,28 @@ const CERCLES: readonly Cercle[] = Object.freeze(
   ),
 );
 
+function toCommune(c: RawCommune, regionCode: string, cercleCode: string | null): Commune {
+  return Object.freeze({
+    code: c.code,
+    name: c.name,
+    slug: slugify(c.name),
+    type: c.type,
+    regionCode,
+    cercleCode,
+    aliases: Object.freeze([...(c.aliases ?? [])]) as string[],
+  });
+}
+
+const COMMUNES: readonly Commune[] = Object.freeze(
+  RAW_DATA.regions.flatMap((r) => [
+    ...(r.communes ?? []).map((c) => toCommune(c, r.code, null)),
+    ...r.cercles.flatMap((ce) => (ce.communes ?? []).map((c) => toCommune(c, r.code, ce.code))),
+  ]),
+);
+
 const regionByCode = new Map(REGIONS.map((r) => [r.code, r]));
 const cercleByCode = new Map(CERCLES.map((c) => [c.code, c]));
+const communeByCode = new Map(COMMUNES.map((c) => [c.code, c]));
 
 function matches(query: string, entity: { name: string; slug: string; aliases: string[] }): boolean {
   const q = normalize(query);
@@ -93,6 +113,32 @@ export function getRegionOfCercle(cercle: string): Region | undefined {
   return c ? regionByCode.get(c.regionCode) : undefined;
 }
 
+/**
+ * Communes, optionally limited to a region or a cercle (code or name).
+ * Coverage is partial for now: only regions listed in the README have their communes.
+ * A name such as "Kati" matches the cercle first; pass a code to be explicit.
+ */
+export function getCommunes(scope?: string): Commune[] {
+  if (scope === undefined) return [...COMMUNES];
+  const cercle = cercleByCode.get(scope);
+  if (cercle) return COMMUNES.filter((c) => c.cercleCode === cercle.code);
+  const region = getRegion(scope);
+  if (region) return COMMUNES.filter((c) => c.regionCode === region.code);
+  const byName = getCercle(scope);
+  return byName ? COMMUNES.filter((c) => c.cercleCode === byName.code) : [];
+}
+
+/** Find a commune by code ("000003") or by name ("Commune III", "commune 3"), optionally within a scope. */
+export function getCommune(codeOrName: string, scope?: string): Commune | undefined {
+  const byCode = communeByCode.get(codeOrName);
+  if (byCode) return byCode;
+  return getCommunes(scope).find((c) => matches(codeOrName, c));
+}
+
+export function isCommuneCode(code: string): boolean {
+  return communeByCode.has(code);
+}
+
 export function isRegionCode(code: string): boolean {
   return regionByCode.has(code);
 }
@@ -102,7 +148,7 @@ export function isCercleCode(code: string): boolean {
 }
 
 /**
- * Accent-insensitive search over regions and cercles.
+ * Accent-insensitive search over regions, cercles and communes.
  * Exact matches come first, then names starting with the query, then names containing it.
  */
 export function search(query: string, options: { limit?: number } = {}): SearchResult[] {
@@ -134,6 +180,19 @@ export function search(query: string, options: { limit?: number } = {}): SearchR
       });
     }
   }
+  for (const c of COMMUNES) {
+    const s = score([c.name, ...c.aliases]);
+    if (s >= 0) {
+      const result: SearchResult = {
+        kind: "commune",
+        code: c.code,
+        name: c.name,
+        regionName: regionByCode.get(c.regionCode)?.name,
+      };
+      if (c.cercleCode) result.cercleName = cercleByCode.get(c.cercleCode)?.name;
+      scored.push({ score: s - 0.25, result });
+    }
+  }
 
   return scored
     .sort((a, b) => b.score - a.score || a.result.code.localeCompare(b.result.code))
@@ -153,4 +212,11 @@ export function cercleOptions(region: string): SelectOption[] {
   return getCercles(region)
     .map((c) => ({ value: c.code, label: c.name }))
     .sort((a, b) => a.label.localeCompare(b.label, "fr"));
+}
+
+/** Options for a commune <select> once a region or cercle is chosen, sorted alphabetically (French collation). */
+export function communeOptions(scope: string): SelectOption[] {
+  return getCommunes(scope)
+    .map((c) => ({ value: c.code, label: c.name }))
+    .sort((a, b) => a.label.localeCompare(b.label, "fr", { numeric: true }) || a.value.localeCompare(b.value));
 }
