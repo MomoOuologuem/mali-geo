@@ -1,9 +1,19 @@
 export type RegionType = "region" | "district";
 
+export type CommuneType = "urbaine" | "rurale";
+
+export interface RawCommune {
+  code: string;
+  name: string;
+  type: CommuneType;
+  aliases?: string[];
+}
+
 export interface RawCercle {
   code: string;
   name: string;
   aliases?: string[];
+  communes?: RawCommune[];
 }
 
 export interface RawRegion {
@@ -13,6 +23,8 @@ export interface RawRegion {
   capital: string;
   aliases?: string[];
   cercles: RawCercle[];
+  /** Communes attached directly to the region (only the District of Bamako, which has no cercles). */
+  communes?: RawCommune[];
 }
 
 export interface RawData {
@@ -43,12 +55,30 @@ export interface Cercle {
   aliases: string[];
 }
 
-export interface SearchResult {
-  kind: "region" | "cercle";
+/**
+ * A commune (territorial collectivity). Coverage is partial: see the README.
+ * Codes are mali-geo identifiers (parent code + 2 digits), not official INSTAT codes.
+ */
+export interface Commune {
+  /** Six-digit code: cercle code + 2 digits, or "00" + "00" + 2 digits for Bamako. */
   code: string;
   name: string;
-  /** Name of the region, for cercles (handy to display "Bla, Ségou"). */
+  slug: string;
+  type: CommuneType;
+  regionCode: string;
+  /** Code of the cercle, or null for the communes of the District of Bamako. */
+  cercleCode: string | null;
+  aliases: string[];
+}
+
+export interface SearchResult {
+  kind: "region" | "cercle" | "commune";
+  code: string;
+  name: string;
+  /** Name of the region, for cercles and communes (handy to display "Bla, Ségou"). */
   regionName?: string;
+  /** Name of the cercle, for communes that belong to one. */
+  cercleName?: string;
 }
 
 export interface SelectOption {
