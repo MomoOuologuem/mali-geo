@@ -5,7 +5,7 @@
 **Découpage administratif du Mali, à jour de la réforme de 2023, en données ouvertes et en TypeScript.**
 *Mali's administrative divisions, up to date with the 2023 reform — open data + a tiny TypeScript library.* ([English below](#english))
 
-- ✅ **19 régions + le District de Bamako**, **159 cercles**, avec leurs **codes officiels**
+- ✅ **19 régions + le District de Bamako**, **159 cercles**, avec des **codes stables**
 - ✅ Conforme à la **loi n°2023-006 du 13 mars 2023**
 - 🆕 **Communes** : les 6 communes du District de Bamako (les autres régions suivent, voir la feuille de route)
 - ✅ Recherche **insensible aux accents** (`segou` → Ségou, `ntillit` → N'Tillit)
@@ -66,9 +66,9 @@ import data from "mali-geo/data/mali-admin.json" with { type: "json" };
 | `regionOptions()`, `cercleOptions(region)`, `communeOptions(regionOuCercle)` | Options prêtes pour des `<select>` |
 | `normalize(texte)`, `slugify(texte)` | Utilitaires de texte sans accents |
 
-**Codes :** une région a un code à 2 chiffres (`"00"` = Bamako, `"01"` = Kayes … `"19"` = Bandiagara). Un cercle a un code à 4 chiffres dont les 2 premiers sont ceux de sa région (`"0402"` = Bla, région de Ségou).
+**Codes :** une région a un code à 2 chiffres (`"00"` = Bamako, `"01"` = Kayes … `"19"` = Bandiagara). Un cercle a un code à 4 chiffres dont les 2 premiers sont ceux de sa région (`"0402"` = Bla, région de Ségou). Ces codes suivent l'ordre des régions et des cercles tel que recoupé avec Wikipédia ; à notre connaissance, ils ne sont pas publiés comme nomenclature officielle. Ne les utilisez pas comme identifiants administratifs officiels.
 
-**Communes :** chaque commune a un code à 6 chiffres = code du cercle + 2 chiffres. Les communes du District de Bamako, qui n'a pas de cercle, utilisent `"00"` à la place du cercle (`"000003"` = Commune III). ⚠️ Contrairement aux codes des régions et des cercles, **ces codes de communes sont propres à mali-geo** : ce ne sont pas des codes officiels. Si vous connaissez une nomenclature officielle (INSTAT, DNAT), ouvrez une issue.
+**Communes :** chaque commune a un code à 6 chiffres = code du cercle + 2 chiffres. Les communes du District de Bamako, qui n'a pas de cercle, utilisent `"00"` à la place du cercle (`"000003"` = Commune III). ⚠️ **Ces codes de communes sont propres à mali-geo** : ce ne sont pas des codes officiels. Si vous connaissez une nomenclature officielle (INSTAT, DNAT), ouvrez une issue.
 
 ```ts
 import { getCommunes, getCommune, communeOptions } from "mali-geo";
@@ -91,6 +91,8 @@ Des exemples prêts à copier pour **React**, **HTML/JavaScript** et **Python** 
 
 Les orthographes peuvent varier selon les documents (ex. *Taoudénit / Taoudenni*). Les variantes connues sont dans `aliases`. **Vous voyez une erreur ? Ouvrez une issue avec votre source, c'est la contribution la plus utile.**
 
+> **Projet indépendant et non officiel.** mali-geo n'est ni publié ni validé par l'État malien ou l'une de ses administrations. Les données sont fournies sans garantie ; en cas de doute ou pour tout usage officiel, les textes publiés au Journal officiel font foi.
+
 ## Feuille de route
 
 - [x] Communes du District de Bamako (6)
@@ -109,7 +111,7 @@ Les contributions sont les bienvenues, surtout pour les données. Voir [CONTRIBU
 
 ## English
 
-`mali-geo` provides Mali's current administrative divisions — **19 regions, the District of Bamako and 159 cercles** with official codes, plus communes (starting with the 6 communes of Bamako), following **Law No. 2023-006 of 13 March 2023** — as an open JSON dataset and a zero-dependency TypeScript library with accent-insensitive search and helpers for cascading region → cercle dropdowns.
+`mali-geo` provides Mali's current administrative divisions — **19 regions, the District of Bamako and 159 cercles** with stable codes (not an official nomenclature), plus communes (starting with the 6 communes of Bamako), following **Law No. 2023-006 of 13 March 2023** — as an open JSON dataset and a zero-dependency TypeScript library with accent-insensitive search and helpers for cascading region → cercle dropdowns.
 
 ```bash
 npm install mali-geo
@@ -124,6 +126,8 @@ getCommunes("Bamako").length;      // 6
 ```
 
 Ready-to-use examples for React, plain HTML/JavaScript and Python are in [`examples/`](examples/).
+
+> **Independent, unofficial project.** mali-geo is not published or endorsed by the Malian State or any of its agencies. Data is provided without warranty; for any official use, the texts published in the Official Journal prevail.
 
 Contributions (especially data corrections with sources, communes, and local-language names) are very welcome — see [CONTRIBUTING.md](CONTRIBUTING.md).
 
