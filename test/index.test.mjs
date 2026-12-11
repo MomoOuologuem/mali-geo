@@ -135,3 +135,14 @@ test("search and select options include communes", () => {
   assert.equal(opts[5].label, "Commune VI");
   assert.deepEqual(communeOptions("Kayes"), []);
 });
+
+test("spellings from law No. 2023-006 (art. 3) are found as aliases", () => {
+  const law = {
+    "0303": "Dandérésso", "0608": "Bambara-Maoudé", "0712": "Haoussa-Foulane Gabéro",
+    "0904": "Boû-Djebeha", "1101": "Nioro", "1103": "Diangounté Camara",
+    "1506": "Kangaré-Sélingué", "1507": "Ouélessébougou", "1906": "Diallassagou",
+  };
+  for (const [code, name] of Object.entries(law)) {
+    assert.equal(getCercle(name, code.slice(0, 2))?.code, code, name);
+  }
+});
